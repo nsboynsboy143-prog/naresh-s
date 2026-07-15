@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naresh S — IT Student &amp; Full-Stack Developer</title>
+<meta name="description" content="Portfolio of Naresh S, an Information Technology student and aspiring full-stack developer — projects, skills, education, achievements and certifications.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='84'%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ============================================================
+   0. TOKENS
+============================================================ */
+:root{
+  --paper:#ffffff;
+  --mist:#f5f7fa;
+  --ink:#12141c;
+  --slate:#4b5265;
+  --border:#e7e8f0;
+  --indigo:#0e7490;
+  --indigo-dark:#0b5c73;
+  --cyan:#22c55e;
+  --amber:#f59e0b;
+  --grad: linear-gradient(135deg,var(--indigo) 0%,var(--cyan) 100%);
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --radius:16px;
+  --shadow: 0 20px 45px -22px rgba(18,20,28,.20);
+  --shadow-sm: 0 10px 26px -16px rgba(18,20,28,.18);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  color:var(--slate);
+  background:var(--paper);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font:inherit;cursor:pointer;border:none;background:none;}
+h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);font-weight:700;line-height:1.15;}
+::selection{background:var(--indigo);color:#fff;}
+:focus-visible{outline:2.5px solid var(--indigo);outline-offset:3px;border-radius:4px;}
+
+.container{max-width:1180px;margin:0 auto;padding:0 24px;}
+.section{position:relative;padding:112px 0;}
+.alt-bg{background:var(--mist);}
+.section-head{max-width:640px;margin-bottom:56px;position:relative;z-index:2;}
+.section-head.center{max-width:680px;margin-left:auto;margin-right:auto;text-align:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:.8rem;letter-spacing:.04em;
+  color:var(--indigo);background:rgba(14,116,144,.08);
+  padding:6px 14px;border-radius:999px;margin-bottom:18px;font-weight:500;
+}
+.eyebrow::before{content:'//';color:var(--cyan);font-weight:600;}
+.section-title{font-size:clamp(2rem,4vw,2.7rem);margin-bottom:14px;}
+.section-sub{font-size:1.02rem;color:var(--slate);max-width:560px;}
+.watermark{
+  position:absolute;font-family:var(--font-display);font-weight:700;
+  color:var(--indigo);opacity:.045;pointer-events:none;z-index:0;
+  user-select:none;line-height:1;white-space:nowrap;
+}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-body);font-weight:600;font-size:.95rem;
+  padding:14px 26px;border-radius:999px;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--ink);color:#fff;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(18,20,28,.45);background:var(--indigo);}
+.btn-outline{border:1.5px solid var(--border);color:var(--ink);}
+.btn-outline:hover{border-color:var(--ink);background:var(--ink);color:#fff;transform:translateY(-3px);}
+.btn-ghost{background:var(--mist);color:var(--ink);}
+.btn-ghost:hover{background:var(--border);}
+.btn-sm{padding:9px 18px;font-size:.82rem;border-radius:999px;}
+
+/* IDE-style image frame — the signature element used across the page */
+.ide-frame{
+  background:var(--paper);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.ide-bar{
+  display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--ink);
+}
+.ide-bar span{width:9px;height:9px;border-radius:50%;display:inline-block;}
+.ide-bar span:nth-child(1){background:#ff5f56;}
+.ide-bar span:nth-child(2){background:#ffbd2e;}
+.ide-bar span:nth-child(3){background:#27c93f;}
+.ide-bar em{margin-left:auto;font-family:var(--font-mono);font-style:normal;font-size:.7rem;color:#8b93a7;letter-spacing:.02em;}
+.ide-frame img{width:100%;height:100%;object-fit:cover;}
+
+/* ============================================================
+   1. NAV
+============================================================ */
+.nav-toggle{display:none;}
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(14px) saturate(160%);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;padding:16px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.logo{
+  font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--ink);
+  display:flex;align-items:center;gap:2px;
+}
+.logo .dot{color:var(--indigo);}
+.nav-tabs{display:flex;align-items:center;gap:2px;background:var(--mist);padding:6px;border-radius:12px;border:1px solid var(--border);}
+.nav-tabs .tab{
+  font-family:var(--font-mono);font-size:.78rem;color:var(--slate);
+  padding:9px 14px;border-radius:8px;display:flex;align-items:center;gap:7px;
+  transition:background .2s ease,color .2s ease;
+}
+.tab-dot{width:6px;height:6px;border-radius:50%;background:var(--border);transition:background .2s ease;}
+.nav-tabs .tab:hover{color:var(--ink);background:#fff;}
+.nav-tabs .tab.active{color:var(--indigo);background:#fff;box-shadow:var(--shadow-sm);}
+.nav-tabs .tab.active .tab-dot{background:var(--amber);}
+.hamburger{display:none;font-size:1.3rem;color:var(--ink);cursor:pointer;padding:8px;}
+
+/* ============================================================
+   2. HERO
+============================================================ */
+.hero{
+  padding-top:168px;padding-bottom:90px;
+  background:
+    radial-gradient(circle at 85% 8%, rgba(34,197,94,.10), transparent 45%),
+    radial-gradient(circle at 8% 85%, rgba(14,116,144,.10), transparent 45%),
+    var(--paper);
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:2;
+}
+.prompt-line{font-family:var(--font-mono);font-size:.95rem;color:var(--slate);margin-bottom:14px;}
+.prompt-symbol{color:var(--cyan);font-weight:700;margin-right:8px;}
+.hero-name{font-size:clamp(2.6rem,5.6vw,4.4rem);letter-spacing:-.02em;}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.cursor{display:inline-block;color:var(--indigo);animation:blink 1.1s steps(1) infinite;font-weight:500;}
+@keyframes blink{50%{opacity:0;}}
+.hero-role{
+  font-family:var(--font-body);font-weight:600;font-size:clamp(1.05rem,2vw,1.35rem);
+  color:var(--ink);margin:14px 0 20px;
+}
+.hero-role .sep{color:var(--border);margin:0 6px;}
+.hero-desc{max-width:520px;font-size:1.02rem;margin-bottom:34px;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px;}
+.hero-social{display:flex;gap:14px;}
+.hero-social a{
+  width:42px;height:42px;border:1px solid var(--border);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--ink);
+  transition:all .25s ease;
+}
+.hero-social a:hover{background:var(--ink);color:#fff;transform:translateY(-3px);}
+
+.hero-photo{position:relative;justify-self:center;width:100%;max-width:340px;}
+.hero-photo .ide-frame{aspect-ratio:1/1.05;}
+.hero-photo img{width:100%;height:100%;object-fit:cover;}
+.badge-float{
+  position:absolute;display:flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--border);border-radius:12px;
+  padding:10px 14px;font-family:var(--font-mono);font-size:.72rem;font-weight:500;color:var(--ink);
+  box-shadow:var(--shadow-sm);
+}
+.badge-float i{color:var(--indigo);}
+.badge-1{top:12%;left:-14%;}
+.badge-2{bottom:8%;right:-12%;}
+.badge-2 i{color:var(--amber);}
+.scroll-cue{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+  font-family:var(--font-mono);font-size:.72rem;color:var(--slate);text-transform:uppercase;letter-spacing:.08em;
+}
+
+/* ============================================================
+   3. ABOUT
+============================================================ */
+.about-inner{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center;position:relative;z-index:2;}
+.about .ide-frame img{aspect-ratio:4/5;}
+.about-text p{margin-bottom:16px;}
+.about-text p:last-of-type{margin-bottom:28px;}
+.about-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.fact{
+  background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;
+}
+.fact span{display:block;font-family:var(--font-mono);font-size:.7rem;color:var(--indigo);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+.fact strong{font-family:var(--font-display);font-size:.98rem;color:var(--ink);font-weight:600;}
+
+/* ============================================================
+   4. SKILLS
+============================================================ */
+.skills{
+  background-image:linear-gradient(rgba(245,247,250,.94),rgba(245,247,250,.97)),url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=60');
+  background-size:cover;background-position:center;
+}
+.skills-group{margin-bottom:44px;position:relative;z-index:2;}
+.skills-group:last-child{margin-bottom:0;}
+.skills-group h3{
+  font-family:var(--font-mono);font-size:.82rem;color:var(--ink);text-transform:uppercase;
+  letter-spacing:.06em;margin-bottom:18px;display:flex;align-items:center;gap:10px;
+}
+.skills-group h3::after{content:'';flex:1;height:1px;background:var(--border);}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:16px;}
+.skill-card{
+  background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px 16px;
+  text-align:center;transition:transform .25s ease,box-shadow .25s ease;
+}
+.skill-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-sm);}
+.skill-card img{width:38px;height:38px;object-fit:contain;margin:0 auto 12px;}
+.skill-card .name{font-weight:600;color:var(--ink);font-size:.88rem;margin-bottom:10px;}
+.bar-track{height:5px;background:var(--mist);border-radius:99px;overflow:hidden;}
+.bar-fill{height:100%;background:var(--grad);border-radius:99px;}
+
+/* ============================================================
+   5. PROJECTS
+============================================================ */
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;z-index:2;}
+.project-card{position:relative;transition:transform .3s ease;}
+.project-card:hover{transform:translateY(-8px);}
+.project-card .ide-frame img{aspect-ratio:16/10;}
+.project-body{padding:22px 4px 4px;}
+.project-body h3{font-size:1.12rem;margin-bottom:8px;}
+.project-body p{font-size:.92rem;margin-bottom:14px;}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.tag{
+  font-family:var(--font-mono);font-size:.68rem;color:var(--indigo);
+  background:rgba(14,116,144,.08);padding:4px 10px;border-radius:99px;
+}
+.project-links{display:flex;gap:18px;}
+.project-links a{
+  font-size:.85rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;
+  border-bottom:1.5px solid transparent;transition:border-color .2s ease,color .2s ease;
+}
+.project-links a:hover{color:var(--indigo);border-color:var(--indigo);}
+
+/* ============================================================
+   6. EDUCATION
+============================================================ */
+.timeline{position:relative;max-width:800px;z-index:2;}
+.timeline::before{
+  content:'';position:absolute;left:27px;top:10px;bottom:10px;width:2px;
+  background:linear-gradient(var(--border),var(--border) 100%);
+}
+.timeline-item{position:relative;padding-left:80px;margin-bottom:44px;}
+.timeline-item:last-child{margin-bottom:0;}
+.timeline-node{
+  position:absolute;left:0;top:0;width:56px;height:56px;border-radius:50%;
+  background:#fff;border:1px solid var(--border);box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--indigo);
+  overflow:hidden;
+}
+.timeline-node img{width:100%;height:100%;object-fit:cover;}
+.timeline-card{
+  background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px 26px;
+}
+.timeline-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px;}
+.timeline-top h3{font-size:1.1rem;}
+.timeline-year{font-family:var(--font-mono);font-size:.76rem;color:var(--indigo);background:rgba(14,116,144,.08);padding:4px 12px;border-radius:99px;white-space:nowrap;}
+.timeline-inst{font-weight:600;color:var(--ink);margin-bottom:8px;font-size:.94rem;}
+.timeline-score{font-family:var(--font-mono);font-size:.78rem;color:var(--slate);}
+
+/* ============================================================
+   7. ACHIEVEMENTS
+============================================================ */
+.ach-banner{position:relative;border-radius:20px;overflow:hidden;margin-bottom:50px;z-index:2;box-shadow:var(--shadow);}
+.ach-banner img{width:100%;height:320px;object-fit:cover;}
+.ach-banner::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(18,20,28,.88) 0%,rgba(18,20,28,.15) 65%);
+}
+.ach-banner-text{position:absolute;left:36px;bottom:30px;right:36px;color:#fff;z-index:2;}
+.ach-banner-text p{font-family:var(--font-mono);font-size:.8rem;color:#a7e8d8;margin-bottom:8px;}
+.ach-banner-text h3{color:#fff;font-size:clamp(1.3rem,2.8vw,1.9rem);max-width:620px;}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;z-index:2;}
+.ach-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px;transition:transform .25s ease,box-shadow .25s ease;}
+.ach-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-sm);}
+.ach-icon{
+  width:48px;height:48px;border-radius:12px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.15rem;margin-bottom:16px;
+}
+.ach-card h3{font-size:1.02rem;margin-bottom:8px;}
+.ach-card p{font-size:.88rem;margin-bottom:12px;}
+.ach-year{font-family:var(--font-mono);font-size:.7rem;color:var(--amber);font-weight:600;letter-spacing:.03em;}
+
+/* ============================================================
+   8. CERTIFICATIONS
+============================================================ */
+.cert-banner{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center;margin-bottom:54px;position:relative;z-index:2;}
+.cert-banner .ide-frame img{aspect-ratio:16/10;}
+.cert-banner-copy p{margin-bottom:22px;}
+.mini-stats{display:flex;gap:30px;}
+.mini-stats div strong{display:block;font-family:var(--font-display);font-size:1.7rem;color:var(--ink);}
+.mini-stats div span{font-family:var(--font-mono);font-size:.72rem;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;z-index:2;}
+.cert-card{
+  background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px;
+  display:flex;flex-direction:column;gap:14px;transition:transform .25s ease,box-shadow .25s ease;
+}
+.cert-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-sm);}
+.cert-top{display:flex;align-items:center;gap:14px;}
+.cert-badge{
+  width:44px;height:44px;border-radius:10px;background:rgba(14,116,144,.08);color:var(--indigo);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;
+}
+.cert-top h3{font-size:.98rem;}
+.cert-issuer{font-family:var(--font-mono);font-size:.72rem;color:var(--slate);}
+.cert-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--border);}
+.cert-foot .yr{font-family:var(--font-mono);font-size:.72rem;color:var(--slate);}
+.cert-foot a{font-size:.8rem;font-weight:600;color:var(--indigo);display:flex;align-items:center;gap:5px;}
+
+/* ============================================================
+   9. CONTACT
+============================================================ */
+.contact-inner{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;position:relative;z-index:2;}
+.contact-info p{margin-bottom:28px;}
+.info-list{display:flex;flex-direction:column;gap:14px;margin-bottom:28px;}
+.info-item{
+  display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--border);
+  border-radius:14px;padding:16px 18px;
+}
+.info-icon{
+  width:42px;height:42px;border-radius:11px;background:var(--grad);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+}
+.info-item span{display:block;font-family:var(--font-mono);font-size:.7rem;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;}
+.info-item strong{color:var(--ink);font-weight:600;font-size:.94rem;}
+.contact-info .ide-frame img{aspect-ratio:16/9;}
+
+.form-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:36px;box-shadow:var(--shadow);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.field{display:flex;flex-direction:column;gap:8px;}
+.field.full{grid-column:1/-1;}
+.field label{font-family:var(--font-mono);font-size:.72rem;color:var(--ink);text-transform:uppercase;letter-spacing:.04em;}
+.field input,.field textarea{
+  font-family:var(--font-body);font-size:.94rem;padding:13px 16px;border:1.5px solid var(--border);
+  border-radius:10px;background:var(--mist);color:var(--ink);transition:border-color .2s ease,background .2s ease;
+}
+.field input:focus,.field textarea:focus{border-color:var(--indigo);background:#fff;outline:none;}
+.field textarea{resize:vertical;min-height:130px;font-family:var(--font-body);}
+.form-card .btn{width:100%;justify-content:center;margin-top:6px;}
+
+/* ============================================================
+   10. FOOTER
+============================================================ */
+footer{background:var(--ink);color:#c6cad6;padding:64px 0 28px;position:relative;overflow:hidden;}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1);}
+.footer-brand .logo{color:#fff;margin-bottom:12px;}
+.footer-brand p{max-width:320px;font-size:.92rem;color:#9aa0b4;}
+.footer-links{display:flex;gap:60px;flex-wrap:wrap;}
+.footer-col h4{color:#fff;font-family:var(--font-mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px;}
+.footer-col a{display:block;font-size:.88rem;color:#9aa0b4;margin-bottom:10px;transition:color .2s ease;}
+.footer-col a:hover{color:#fff;}
+.footer-social{display:flex;gap:12px;}
+.footer-social a{
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;color:#fff;transition:all .2s ease;
+}
+.footer-social a:hover{background:var(--indigo);border-color:var(--indigo);transform:translateY(-3px);}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:26px;font-size:.82rem;color:#767c90;}
+.back-top{display:flex;align-items:center;gap:8px;color:#c6cad6;font-family:var(--font-mono);font-size:.78rem;}
+.back-top:hover{color:#fff;}
+
+/* ============================================================
+   11. RESPONSIVE
+============================================================ */
+@media (max-width:1024px){
+  .project-grid,.ach-grid,.cert-grid{grid-template-columns:repeat(2,1fr);}
+  .hero-inner,.about-inner,.contact-inner{grid-template-columns:1fr;}
+  .hero-photo{order:-1;max-width:260px;margin-bottom:10px;}
+  .about-inner{gap:40px;}
+  .about .ide-frame{max-width:360px;margin:0 auto;}
+  .cert-banner{grid-template-columns:1fr;}
+}
+@media (max-width:860px){
+  .nav-tabs{
+    position:fixed;top:70px;right:24px;left:24px;flex-direction:column;align-items:stretch;
+    background:#fff;padding:10px;border-radius:14px;box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;opacity:0;pointer-events:none;
+    transition:max-height .35s ease,opacity .25s ease;
+  }
+  .nav-toggle:checked ~ .navbar .nav-tabs{max-height:420px;opacity:1;pointer-events:auto;}
+  .nav-tabs .tab{padding:13px 16px;border-radius:9px;}
+  .hamburger{display:block;}
+  .hamburger .icon-close{display:none;}
+  .nav-toggle:checked ~ .navbar .hamburger .icon-open{display:none;}
+  .nav-toggle:checked ~ .navbar .hamburger .icon-close{display:block;}
+}
+@media (max-width:760px){
+  .section{padding:80px 0;}
+  .project-grid,.ach-grid,.cert-grid,.form-row,.about-facts{grid-template-columns:1fr;}
+  .badge-float{display:none;}
+  .timeline-item{padding-left:64px;}
+  .timeline-node{width:46px;height:46px;font-size:1rem;}
+  .timeline::before{left:22px;}
+  .footer-inner{flex-direction:column;}
+  .ach-banner img{height:220px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<input type="checkbox" id="nav-toggle" class="nav-toggle">
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">Naresh<span class="dot">.S</span></a>
+    <label for="nav-toggle" class="hamburger" aria-label="Toggle navigation">
+      <i class="fa-solid fa-bars icon-open"></i>
+      <i class="fa-solid fa-xmark icon-close"></i>
+    </label>
+    <nav class="nav-tabs">
+      <a href="#home" class="tab active"><span class="tab-dot"></span>home.tsx</a>
+      <a href="#about" class="tab"><span class="tab-dot"></span>about.tsx</a>
+      <a href="#skills" class="tab"><span class="tab-dot"></span>skills.json</a>
+      <a href="#projects" class="tab"><span class="tab-dot"></span>projects.tsx</a>
+      <a href="#education" class="tab"><span class="tab-dot"></span>education.tsx</a>
+      <a href="#achievements" class="tab"><span class="tab-dot"></span>achievements.tsx</a>
+      <a href="#certifications" class="tab"><span class="tab-dot"></span>certs.tsx</a>
+      <a href="#contact" class="tab"><span class="tab-dot"></span>contact.tsx</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HOME / HERO ===================== -->
+<section id="home" class="section hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="prompt-line"><span class="prompt-symbol">$</span>whoami</p>
+      <h1 class="hero-name">Naresh <span class="grad-text">S</span><span class="cursor">_</span></h1>
+      <h2 class="hero-role">IT Student <span class="sep">/</span> Aspiring Full-Stack Developer</h2>
+      <p class="hero-desc">I design and build clean, functional web applications. Currently pursuing my B.Tech in Information Technology, I enjoy turning logic into interfaces — and coffee into commits.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        <a href="#" class="btn btn-ghost">Resume <i class="fa-solid fa-download"></i></a>
+      </div>
+      <div class="hero-social">
+        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="ide-frame">
+        <div class="ide-bar"><span></span><span></span><span></span><em>profile.jpg</em></div>
+        <img src="https://ui-avatars.com/api/?name=Naresh+S&background=0E7490&color=fff&size=512&bold=true&font-size=0.38" alt="Profile photo placeholder for Naresh S — replace with your own photo">
+      </div>
+      <div class="badge-float badge-1"><i class="fa-solid fa-code"></i> IT Student</div>
+      <div class="badge-float badge-2"><i class="fa-solid fa-graduation-cap"></i> B.Tech IT</div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-cue">scroll <i class="fa-solid fa-chevron-down"></i></a>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="section about">
+  <span class="watermark" style="font-size:11rem;top:-30px;left:-20px;">IT</span>
+  <div class="container about-inner">
+    <div class="ide-frame">
+      <div class="ide-bar"><span></span><span></span><span></span><em>about.png</em></div>
+      <img src="https://images.unsplash.com/photo-1607706189992-eae578626c86?auto=format&fit=crop&w=800&q=80" alt="Developer working at a multi-monitor desk setup">
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">about</span>
+      <h2 class="section-title">Turning logic into interfaces</h2>
+      <p>I'm Naresh S, a final-year Information Technology student with a strong interest in full-stack web development, problem solving, and building products that are genuinely useful. My work sits at the intersection of clean code and thoughtful design.</p>
+      <p>Beyond coursework, I spend my time building side projects, competing in hackathons, and exploring the systems that power the modern web — from REST APIs to cloud deployment. I'm currently looking for internship and entry-level opportunities where I can contribute and keep learning.</p>
+      <div class="about-facts">
+        <div class="fact"><span>Degree</span><strong>B.Tech — Information Technology</strong></div>
+        <div class="fact"><span>Focus Areas</span><strong>Web Dev · DSA · Cloud</strong></div>
+        <div class="fact"><span>Location</span><strong>Tamil Nadu, India</strong></div>
+        <div class="fact"><span>Status</span><strong>Open to Internships</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section id="skills" class="section skills">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">skills.json</span>
+      <h2 class="section-title">Technical Skills</h2>
+      <p class="section-sub">The languages, frameworks and tools I use to design, build and ship IT projects — from front-end interfaces to back-end logic and databases.</p>
+    </div>
+
+    <div class="skills-group">
+      <h3><i class="fa-solid fa-terminal"></i> Languages</h3>
+      <div class="skill-grid">
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo">
+          <div class="name">Java</div>
+          <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo">
+          <div class="name">Python</div>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C programming logo">
+          <div class="name">C</div>
+          <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript logo">
+          <div class="name">JavaScript</div>
+          <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript logo">
+          <div class="name">TypeScript</div>
+          <div class="bar-track"><div class="bar-fill" style="width:64%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <h3><i class="fa-solid fa-layer-group"></i> Web &amp; Frontend</h3>
+      <div class="skill-grid">
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 logo">
+          <div class="name">HTML5</div>
+          <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3 logo">
+          <div class="name">CSS3</div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React logo">
+          <div class="name">React</div>
+          <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS logo">
+          <div class="name">Tailwind CSS</div>
+          <div class="bar-track"><div class="bar-fill" style="width:76%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <h3><i class="fa-solid fa-server"></i> Backend &amp; Database</h3>
+      <div class="skill-grid">
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js logo">
+          <div class="name">Node.js</div>
+          <div class="bar-track"><div class="bar-fill" style="width:68%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL logo">
+          <div class="name">MySQL</div>
+          <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB logo">
+          <div class="name">MongoDB</div>
+          <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP logo">
+          <div class="name">PHP</div>
+          <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <h3><i class="fa-solid fa-toolbox"></i> Tools &amp; Platforms</h3>
+      <div class="skill-grid">
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git logo">
+          <div class="name">Git</div>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub logo">
+          <div class="name">GitHub</div>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux logo">
+          <div class="name">Linux</div>
+          <div class="bar-track"><div class="bar-fill" style="width:62%"></div></div>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="AWS logo">
+          <div class="name">AWS Basics</div>
+          <div class="bar-track"><div class="bar-fill" style="width:55%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section id="projects" class="section projects">
+  <span class="watermark" style="font-size:9rem;top:20px;right:-10px;">&lt;/&gt;</span>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">projects.tsx</span>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-sub">A selection of academic and self-driven IT projects — covering web apps, databases, and real-time systems.</p>
+    </div>
+
+    <div class="project-grid">
+
+      <article class="project-card">
+        <div class="ide-frame">
+          <div class="ide-bar"><span></span><span></span><span></span><em>ecommerce.tsx</em></div>
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Laptop displaying a code editor for an e-commerce web application">
+        </div>
+        <div class="project-body">
+          <h3>E-Commerce Web Application</h3>
+          <p>A full-stack online store with product catalog, cart, and secure checkout flow, plus an admin dashboard for inventory management.</p>
+          <div class="tag-row"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+          <div class="project-links">
+            <a href="#"><i class="fa-brands fa-github"></i> Code</a>
+            <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="ide-frame">
+          <div class="ide-bar"><span></span><span></span><span></span><em>results.tsx</em></div>
+          <img src="https://images.unsplash.com/photo-1519337265831-281ec6cc8514?auto=format&fit=crop&w=700&q=80" alt="Analytics dashboard screen representing a student result management system">
+        </div>
+        <div class="project-body">
+          <h3>Student Result Management System</h3>
+          <p>A web portal for colleges to record, calculate and publish semester results, with role-based access for staff and students.</p>
+          <div class="tag-row"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Bootstrap</span></div>
+          <div class="project-links">
+            <a href="#"><i class="fa-brands fa-github"></i> Code</a>
+            <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="ide-frame">
+          <div class="ide-bar"><span></span><span></span><span></span><em>weather.tsx</em></div>
+          <img src="https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&w=700&q=80" alt="Smartphone displaying a weather forecast application">
+        </div>
+        <div class="project-body">
+          <h3>Weather Forecast App</h3>
+          <p>A responsive weather application that consumes a public REST API to display live conditions and a 5-day forecast by city.</p>
+          <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">REST API</span><span class="tag">CSS3</span></div>
+          <div class="project-links">
+            <a href="#"><i class="fa-brands fa-github"></i> Code</a>
+            <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="ide-frame">
+          <div class="ide-bar"><span></span><span></span><span></span><em>portfolio.tsx</em></div>
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=700&q=80" alt="Close-up of code on a computer screen">
+        </div>
+        <div class="project-body">
+          <h3>Personal Portfolio Website</h3>
+          <p>A hand-coded, minimal-white portfolio built to showcase projects and skills — fully responsive and built from scratch in HTML/CSS.</p>
+          <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Design</span></div>
+          <div class="project-links">
+            <a href="#"><i class="fa-brands fa-github"></i> Code</a>
+            <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="ide-frame">
+          <div class="ide-bar"><span></span><span></span><span></span><em>library.tsx</em></div>
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=80" alt="Team collaborating on a laptop, representing a library management system project">
+        </div>
+        <div class="project-body">
+          <h3>Online Library Management System</h3>
+          <p>A system to manage book catalogs, issue/return tracking, and student membership records for a college library.</p>
+          <div class="tag-row"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">OOP</span></div>
+          <div class="project-links">
+            <a href="#"><i class="fa-brands fa-github"></i> Code</a>
+            <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="ide-frame">
+          <div class="ide-bar"><span></span><span></span><span></span><em>chatapp.tsx</em></div>
+          <img src="https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&w=700&q=80" alt="Dark-themed code editor screen representing a real-time chat application">
+        </div>
+        <div class="project-body">
+          <h3>Real-Time Chat Application</h3>
+          <p>A socket-based messaging app supporting live one-to-one and group chat with instant message delivery.</p>
+          <div class="tag-row"><span class="tag">Node.js</span><span class="tag">Socket.io</span><span class="tag">Express</span></div>
+          <div class="project-links">
+            <a href="#"><i class="fa-brands fa-github"></i> Code</a>
+            <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EDUCATION ===================== -->
+<section id="education" class="section education alt-bg">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">education.tsx</span>
+      <h2 class="section-title">Academic Timeline</h2>
+      <p class="section-sub">My academic journey so far, from schooling to my current degree in Information Technology.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-node">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=120&q=80" alt="Graduation cap icon">
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-top">
+            <h3>B.Tech — Information Technology</h3>
+            <span class="timeline-year">2023 – 2027</span>
+          </div>
+          <div class="timeline-inst">ABC College of Engineering &amp; Technology</div>
+          <div class="timeline-score">CGPA: 8.4 / 10 · Currently in progress</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"><i class="fa-solid fa-school"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-top">
+            <h3>Higher Secondary (12th) — Computer Science</h3>
+            <span class="timeline-year">2021 – 2023</span>
+          </div>
+          <div class="timeline-inst">XYZ Matriculation Higher Secondary School</div>
+          <div class="timeline-score">Percentage: 89%</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"><i class="fa-solid fa-book"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-top">
+            <h3>SSLC (10th)</h3>
+            <span class="timeline-year">2020 – 2021</span>
+          </div>
+          <div class="timeline-inst">XYZ Matriculation Higher Secondary School</div>
+          <div class="timeline-score">Percentage: 91%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACHIEVEMENTS ===================== -->
+<section id="achievements" class="section achievements">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">achievements.tsx</span>
+      <h2 class="section-title">Achievements &amp; Involvement</h2>
+      <p class="section-sub">Competitions, recognitions and clubs that have shaped my growth as an IT student.</p>
+    </div>
+
+    <div class="ach-banner">
+      <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=80" alt="Students collaborating on laptops during a hackathon">
+      <div class="ach-banner-text">
+        <p>// 24-hour build</p>
+        <h3>Winner — College-Level Hackathon 2025</h3>
+      </div>
+    </div>
+
+    <div class="ach-grid">
+      <div class="ach-card">
+        <div class="ach-icon"><i class="fa-solid fa-trophy"></i></div>
+        <h3>Hackathon Winner</h3>
+        <p>First place in a 24-hour college hackathon for building a real-time student attendance web app.</p>
+        <span class="ach-year">2025</span>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon"><i class="fa-solid fa-medal"></i></div>
+        <h3>Best Project Award</h3>
+        <p>Awarded Best Mini-Project at the department's technical expo for the E-Commerce web application.</p>
+        <span class="ach-year">2025</span>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <h3>Paper Presentation</h3>
+        <p>Presented a technical paper on cloud computing at a national-level student symposium.</p>
+        <span class="ach-year">2024</span>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon"><i class="fa-solid fa-code-branch"></i></div>
+        <h3>Coding Competition — Runner-up</h3>
+        <p>Secured 2nd place in an inter-college competitive programming contest solving DSA problems.</p>
+        <span class="ach-year">2024</span>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon"><i class="fa-solid fa-people-group"></i></div>
+        <h3>Coding Club Core Member</h3>
+        <p>Active core member of the college Coding Club, organizing peer workshops on web development.</p>
+        <span class="ach-year">2023 – Present</span>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon"><i class="fa-solid fa-star"></i></div>
+        <h3>Department Topper — Semester 3</h3>
+        <p>Ranked first in the Information Technology department for academic performance in Semester 3.</p>
+        <span class="ach-year">2024</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CERTIFICATIONS ===================== -->
+<section id="certifications" class="section certifications alt-bg">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">certs.tsx</span>
+      <h2 class="section-title">Certifications</h2>
+      <p class="section-sub">Courses and certifications I've completed to strengthen my core IT and software development skills.</p>
+    </div>
+
+    <div class="cert-banner">
+      <div class="ide-frame">
+        <div class="ide-bar"><span></span><span></span><span></span><em>certifications.png</em></div>
+        <img src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=800&q=80" alt="Close-up of a certificate document">
+      </div>
+      <div class="cert-banner-copy">
+        <h3 style="font-size:1.5rem;margin-bottom:14px;">Always learning, always shipping</h3>
+        <p>I regularly complete self-paced courses to stay current with the tools the industry actually uses — from cloud fundamentals to full-stack frameworks.</p>
+        <div class="mini-stats">
+          <div><strong>6+</strong><span>Certifications</span></div>
+          <div><strong>4</strong><span>Platforms</span></div>
+          <div><strong>2024–26</strong><span>Active Years</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-top">
+          <div class="cert-badge"><i class="fa-brands fa-python"></i></div>
+          <div>
+            <h3>Python for Everybody</h3>
+            <div class="cert-issuer">Coursera · University of Michigan</div>
+          </div>
+        </div>
+        <div class="cert-foot"><span class="yr">2024</span><a href="#">View <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-top">
+          <div class="cert-badge"><i class="fa-brands fa-aws"></i></div>
+          <div>
+            <h3>AWS Cloud Practitioner Essentials</h3>
+            <div class="cert-issuer">Amazon Web Services</div>
+          </div>
+        </div>
+        <div class="cert-foot"><span class="yr">2025</span><a href="#">View <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-top">
+          <div class="cert-badge"><i class="fa-solid fa-code"></i></div>
+          <div>
+            <h3>Full-Stack Web Development</h3>
+            <div class="cert-issuer">Udemy</div>
+          </div>
+        </div>
+        <div class="cert-foot"><span class="yr">2025</span><a href="#">View <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-top">
+          <div class="cert-badge"><i class="fa-solid fa-diagram-project"></i></div>
+          <div>
+            <h3>Data Structures &amp; Algorithms</h3>
+            <div class="cert-issuer">NPTEL</div>
+          </div>
+        </div>
+        <div class="cert-foot"><span class="yr">2024</span><a href="#">View <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-top">
+          <div class="cert-badge"><i class="fa-brands fa-google"></i></div>
+          <div>
+            <h3>Google IT Support Professional</h3>
+            <div class="cert-issuer">Google · Coursera</div>
+          </div>
+        </div>
+        <div class="cert-foot"><span class="yr">2024</span><a href="#">View <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-top">
+          <div class="cert-badge"><i class="fa-solid fa-network-wired"></i></div>
+          <div>
+            <h3>Networking Basics</h3>
+            <div class="cert-issuer">Cisco Networking Academy</div>
+          </div>
+        </div>
+        <div class="cert-foot"><span class="yr">2023</span><a href="#">View <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="section contact">
+  <span class="watermark" style="font-size:10rem;bottom:-40px;left:-10px;">@</span>
+  <div class="container contact-inner">
+    <div class="contact-info">
+      <span class="eyebrow">contact.tsx</span>
+      <h2 class="section-title">Let's Build Something</h2>
+      <p>Have an opportunity, project, or just want to talk tech? My inbox is always open — I try to reply within a day or two.</p>
+
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div><span>Email</span><strong>naresh.s.dev@gmail.com</strong></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+          <div><span>Phone</span><strong>+91 98765 43210</strong></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div><span>Location</span><strong>Tamil Nadu, India</strong></div>
+        </div>
+      </div>
+
+      <div class="ide-frame">
+        <div class="ide-bar"><span></span><span></span><span></span><em>contact.png</em></div>
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Modern minimal workspace desk with laptop">
+      </div>
+    </div>
+
+    <form class="form-card" action="#" method="post">
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+      </div>
+      <div class="field full" style="margin-bottom:18px;">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="What's this about?">
+      </div>
+      <div class="field full" style="margin-bottom:22px;">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo">Naresh<span class="dot" style="color:var(--cyan);">.S</span></a>
+        <p>IT student and aspiring full-stack developer, building clean and functional software one project at a time.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="#home">Home</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+        </div>
+        <div class="footer-col">
+          <h4>More</h4>
+          <a href="#achievements">Achievements</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <div class="footer-social">
+            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Naresh S. Built with HTML &amp; CSS.</span>
+      <a href="#home" class="back-top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
